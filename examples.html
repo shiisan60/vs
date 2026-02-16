@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>作例とプロンプト集 - Claude Code</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>作例とプロンプト集</h1>
+            <nav class="breadcrumb">
+                <a href="index.html">ホーム</a> &gt; <span>作例とプロンプト集</span>
+            </nav>
+            <p class="subtitle">実際の使用例とベストプラクティス</p>
+        </header>
+
+        <main class="examples-page">
+            <div class="intro-section">
+                <p>Claude Codeを使った代表的な作業例とプロンプトを紹介します。これらをベースに、自分のプロジェクトに合わせてカスタマイズしてください。</p>
+            </div>
+
+            <div class="example-categories">
+                <div class="category">
+                    <h2>🚀 プロジェクト初期化・セットアップ</h2>
+
+                    <div class="example-card">
+                        <h3>新規プロジェクトの作成</h3>
+                        <p class="example-desc">React + TypeScript + Viteのプロジェクトを一から作成</p>
+                        <div class="prompt-box">
+                            <div class="prompt-header">
+                                <span>📝 プロンプト例</span>
+                                <button class="copy-btn" onclick="copyToClipboard(this, 'React、TypeScript、Viteを使った新しいWebアプリケーションプロジェクトを作成してください。以下の設定も含めてください：\n- ESLintとPrettierの設定\n- TailwindCSSの導入\n- 基本的なディレクトリ構造（components, pages, utils）\n- READMEファイル')">コピー</button>
+                            </div>
+                            <div class="prompt-content">
+                                <p>React、TypeScript、Viteを使った新しいWebアプリケーションプロジェクトを作成してください。以下の設定も含めてください：</p>
+                                <ul>
+                                    <li>ESLintとPrettierの設定</li>
+                                    <li>TailwindCSSの導入</li>
+                                    <li>基本的なディレクトリ構造（components, pages, utils）</li>
+                                    <li>READMEファイル</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="result-preview">
+                            <h4>期待される結果：</h4>
+                            <ul>
+                                <li>package.jsonの作成と必要な依存関係のインストール</li>
+                                <li>設定ファイル（vite.config.ts, tsconfig.json, .eslintrc, .prettierrcなど）</li>
+                                <li>基本的なディレクトリ構造の作成</li>
+                                <li>サンプルコンポーネントの作成</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>既存プロジェクトへの機能追加</h3>
+                        <p class="example-desc">プロジェクトに認証機能を追加</p>
+                        <div class="prompt-box">
+                            <div class="prompt-header">
+                                <span>📝 プロンプト例</span>
+                                <button class="copy-btn" onclick="copyToClipboard(this, 'このReactアプリケーションにJWT認証を実装してください：\n1. ログイン・ログアウト機能\n2. 認証状態の管理（React Context）\n3. 保護されたルートの実装\n4. トークンのローカルストレージ管理\n5. 認証用のカスタムフック')">コピー</button>
+                            </div>
+                            <div class="prompt-content">
+                                <p>このReactアプリケーションにJWT認証を実装してください：</p>
+                                <ol>
+                                    <li>ログイン・ログアウト機能</li>
+                                    <li>認証状態の管理（React Context）</li>
+                                    <li>保護されたルートの実装</li>
+                                    <li>トークンのローカルストレージ管理</li>
+                                    <li>認証用のカスタムフック</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category">
+                    <h2>🐛 バグ修正・デバッグ</h2>
+
+                    <div class="example-card">
+                        <h3>エラーの原因調査と修正</h3>
+                        <p class="example-desc">発生しているエラーを調査して修正</p>
+                        <div class="prompt-box">
+                            <div class="prompt-header">
+                                <span>📝 プロンプト例</span>
+                                <button class="copy-btn" onclick="copyToClipboard(this, '`UserProfile.tsx`で「Cannot read property \'name\' of undefined」というエラーが発生しています。原因を調査して修正してください。')">コピー</button>
+                            </div>
+                            <div class="prompt-content">
+                                <p><code>UserProfile.tsx</code>で「Cannot read property 'name' of undefined」というエラーが発生しています。原因を調査して修正してください。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>パフォーマンス問題の改善</h3>
+                        <p class="example-desc">レンダリングのパフォーマンス最適化</p>
+                        <div class="prompt-box">
+                            <div class="prompt-header">
+                                <span>📝 プロンプト例</span>
+                                <button class="copy-btn" onclick="copyToClipboard(this, '`ProductList`コンポーネントのレンダリングが遅いです。以下の最適化を実装してください：\n- 不要な再レンダリングの防止（React.memo、useMemo、useCallback）\n- 仮想スクロールの導入\n- 画像の遅延読み込み\nパフォーマンス改善の理由も説明してください。')">コピー</button>
+                            </div>
+                            <div class="prompt-content">
+                                <p><code>ProductList</code>コンポーネントのレンダリングが遅いです。以下の最適化を実装してください：</p>
+                                <ul>
+                                    <li>不要な再レンダリングの防止（React.memo、useMemo、useCallback）</li>
+                                    <li>仮想スクロールの導入</li>
+                                    <li>画像の遅延読み込み</li>
+                                </ul>
+                                <p>パフォーマンス改善の理由も説明してください。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category">
+                    <h2>✨ コードの改善・リファクタリング</h2>
+
+                    <div class="example-card">
+                        <h3>コードの整理と可読性向上</h3>
+                        <p class="example-desc">重複コードの削減と構造改善</p>
+                        <div class="prompt-box">
+                            <div class="prompt-header">
+                                <span>📝 プロンプト例</span>
+                                <button class="copy-btn" onclick="copyToClipboard(this, '`utils/helpers.ts`のコードをリファクタリングしてください：\n- 重複しているロジックを共通化\n- 関数を小さく分割\n- 型安全性の向上\n- JSDocコメントの追加\n変更内容と理由を説明してください。')">コピー</button>
+                            </div>
+                            <div class="prompt-content">
+                                <p><code>utils/helpers.ts</code>のコードをリファクタリングしてください：</p>
+                                <ul>
+                                    <li>重複しているロジックを共通化</li>
+                                    <li>関数を小さく分割</li>
+                                    <li>型安全性の向上</li>
+                                    <li>JSDocコメントの追加</li>
+                                </ul>
+                                <p>変更内容と理由を説明してください。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>レガシーコードの現代化</h3>
+                        <p class="example-desc">古いコードを最新のベストプラクティスに更新</p>
+                        <div class="prompt-box">
+                            <div class="prompt-header">
+                                <span>📝 プロンプト例</span>
+                                <button class="copy-btn" onclick="copyToClipboard(this, 'クラスコンポーネントで書かれた`Dashboard.jsx`を関数コンポーネントに書き換えてください：\n- Hooksの使用（useState, useEffect, useContextなど）\n- propsとstateの型定義（TypeScript化）\n- 最新のReactのベストプラクティスに従う')">コピー</button>
+                            </div>
+                            <div class="prompt-content">
+                                <p>クラスコンポーネントで書かれた<code>Dashboard.jsx</code>を関数コンポーネントに書き換えてください：</p>
+                                <ul>
+                                    <li>Hooksの使用（useState, useEffect, useContextなど）</li>
+                                    <li>propsとstateの型定義（TypeScript化）</li>
+                                    <li>最新のReactのベストプラクティスに従う</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category">
+                    <h2>🧪 テストコードの作成</h2>
+
+                    <div class="example-card">
+                        <h3>ユニットテストの作成</h3>
+                        <p class="example-desc">既存のコードに対するテストを追加</p>
+                        <div class="prompt-box">
+                            <div class="prompt-header">
+                                <span>📝 プロンプト例</span>
+                                <button class="copy-btn" onclick="copyToClipboard(this, '`utils/dateFormatter.ts`の全ての関数に対して、Jestを使ったユニットテストを作成してください：\n- 正常系のテスト\n- 異常系のテスト（エッジケース）\n- カバレッジ100%を目指す\nテストファイル名は`dateFormatter.test.ts`としてください。')">コピー</button>
+                            </div>
+                            <div class="prompt-content">
+                                <p><code>utils/dateFormatter.ts</code>の全ての関数に対して、Jestを使ったユニットテストを作成してください：</p>
+                                <ul>
+                                    <li>正常系のテスト</li>
+                                    <li>異常系のテスト（エッジケース）</li>
+                                    <li>カバレッジ100%を目指す</li>
+                                </ul>
+                                <p>テストファイル名は<code>dateFormatter.test.ts</code>としてください。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>E2Eテストの作成</h3>
+                        <p class="example-desc">Playwrightを使ったE2Eテスト</p>
+                        <div class="prompt-box">
+                            <div class="prompt-header">
+                                <span>📝 プロンプト例</span>
+                                <button class="copy-btn" onclick="copyToClipboard(this, 'Playwrightを使って、ログインフローのE2Eテストを作成してください：\n1. ログインページへのアクセス\n2. 認証情報の入力\n3. ログイン成功後のダッシュボード表示確認\n4. ログアウト機能のテスト\nテスト失敗時のスクリーンショット取得も含めてください。')">コピー</button>
+                            </div>
+                            <div class="prompt-content">
+                                <p>Playwrightを使って、ログインフローのE2Eテストを作成してください：</p>
+                                <ol>
+                                    <li>ログインページへのアクセス</li>
+                                    <li>認証情報の入力</li>
+                                    <li>ログイン成功後のダッシュボード表示確認</li>
+                                    <li>ログアウト機能のテスト</li>
+                                </ol>
+                                <p>テスト失敗時のスクリーンショット取得も含めてください。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category">
+                    <h2>📝 ドキュメント作成</h2>
+
+                    <div class="example-card">
+                        <h3>APIドキュメントの作成</h3>
+                        <p class="example-desc">コードベースのドキュメント生成</p>
+                        <div class="prompt-box">
+                            <div class="prompt-header">
+                                <span>📝 プロンプト例</span>
+                                <button class="copy-btn" onclick="copyToClipboard(this, '`api/endpoints/`ディレクトリ内の全てのAPIエンドポイントについて、包括的なドキュメントを作成してください：\n- エンドポイント一覧\n- リクエスト/レスポンスの形式\n- 認証要件\n- エラーハンドリング\n- 使用例（curlコマンド）\nMarkdown形式で`API.md`として保存してください。')">コピー</button>
+                            </div>
+                            <div class="prompt-content">
+                                <p><code>api/endpoints/</code>ディレクトリ内の全てのAPIエンドポイントについて、包括的なドキュメントを作成してください：</p>
+                                <ul>
+                                    <li>エンドポイント一覧</li>
+                                    <li>リクエスト/レスポンスの形式</li>
+                                    <li>認証要件</li>
+                                    <li>エラーハンドリング</li>
+                                    <li>使用例（curlコマンド）</li>
+                                </ul>
+                                <p>Markdown形式で<code>API.md</code>として保存してください。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>README.mdの改善</h3>
+                        <p class="example-desc">プロジェクトのREADMEを充実させる</p>
+                        <div class="prompt-box">
+                            <div class="prompt-header">
+                                <span>📝 プロンプト例</span>
+                                <button class="copy-btn" onclick="copyToClipboard(this, 'プロジェクトのREADME.mdを改善してください。以下の内容を含めてください：\n- プロジェクトの概要と目的\n- インストール手順\n- 使用方法（基本的な例）\n- 開発環境のセットアップ\n- テストの実行方法\n- コントリビューションガイドライン\n- ライセンス情報\nわかりやすく、視覚的に見やすいフォーマットにしてください。')">コピー</button>
+                            </div>
+                            <div class="prompt-content">
+                                <p>プロジェクトのREADME.mdを改善してください。以下の内容を含めてください：</p>
+                                <ul>
+                                    <li>プロジェクトの概要と目的</li>
+                                    <li>インストール手順</li>
+                                    <li>使用方法（基本的な例）</li>
+                                    <li>開発環境のセットアップ</li>
+                                    <li>テストの実行方法</li>
+                                    <li>コントリビューションガイドライン</li>
+                                    <li>ライセンス情報</li>
+                                </ul>
+                                <p>わかりやすく、視覚的に見やすいフォーマットにしてください。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category">
+                    <h2>🔍 コードレビューと分析</h2>
+
+                    <div class="example-card">
+                        <h3>セキュリティレビュー</h3>
+                        <p class="example-desc">セキュリティ上の問題を検出</p>
+                        <div class="prompt-box">
+                            <div class="prompt-header">
+                                <span>📝 プロンプト例</span>
+                                <button class="copy-btn" onclick="copyToClipboard(this, 'プロジェクト全体をセキュリティの観点でレビューしてください：\n- SQLインジェクションのリスク\n- XSS脆弱性\n- 認証/認可の問題\n- 機密情報のハードコーディング\n- 不適切なエラーハンドリング\n問題点と推奨される修正方法をリストアップしてください。')">コピー</button>
+                            </div>
+                            <div class="prompt-content">
+                                <p>プロジェクト全体をセキュリティの観点でレビューしてください：</p>
+                                <ul>
+                                    <li>SQLインジェクションのリスク</li>
+                                    <li>XSS脆弱性</li>
+                                    <li>認証/認可の問題</li>
+                                    <li>機密情報のハードコーディング</li>
+                                    <li>不適切なエラーハンドリング</li>
+                                </ul>
+                                <p>問題点と推奨される修正方法をリストアップしてください。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>コードベースの理解</h3>
+                        <p class="example-desc">プロジェクト構造の分析と説明</p>
+                        <div class="prompt-box">
+                            <div class="prompt-header">
+                                <span>📝 プロンプト例</span>
+                                <button class="copy-btn" onclick="copyToClipboard(this, 'このプロジェクトの構造と主要なコンポーネントについて説明してください：\n- ディレクトリ構造の概要\n- 主要なファイルとその役割\n- データフロー\n- 使用されている主要な技術とライブラリ\n- アーキテクチャパターン\n新しい開発者が理解しやすいように説明してください。')">コピー</button>
+                            </div>
+                            <div class="prompt-content">
+                                <p>このプロジェクトの構造と主要なコンポーネントについて説明してください：</p>
+                                <ul>
+                                    <li>ディレクトリ構造の概要</li>
+                                    <li>主要なファイルとその役割</li>
+                                    <li>データフロー</li>
+                                    <li>使用されている主要な技術とライブラリ</li>
+                                    <li>アーキテクチャパターン</li>
+                                </ul>
+                                <p>新しい開発者が理解しやすいように説明してください。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category">
+                    <h2>🛠️ ツール・設定ファイル</h2>
+
+                    <div class="example-card">
+                        <h3>CI/CDパイプラインの構築</h3>
+                        <p class="example-desc">GitHub Actionsのワークフロー作成</p>
+                        <div class="prompt-box">
+                            <div class="prompt-header">
+                                <span>📝 プロンプト例</span>
+                                <button class="copy-btn" onclick="copyToClipboard(this, 'GitHub Actionsを使ったCI/CDパイプラインを作成してください：\n- プルリクエスト時：リント、テスト実行\n- mainブランチへのマージ時：ビルド、デプロイ\n- Node.jsのバージョンマトリックステスト（16, 18, 20）\n- テストカバレッジレポートの生成\n`.github/workflows/ci.yml`として保存してください。')">コピー</button>
+                            </div>
+                            <div class="prompt-content">
+                                <p>GitHub Actionsを使ったCI/CDパイプラインを作成してください：</p>
+                                <ul>
+                                    <li>プルリクエスト時：リント、テスト実行</li>
+                                    <li>mainブランチへのマージ時：ビルド、デプロイ</li>
+                                    <li>Node.jsのバージョンマトリックステスト（16, 18, 20）</li>
+                                    <li>テストカバレッジレポートの生成</li>
+                                </ul>
+                                <p><code>.github/workflows/ci.yml</code>として保存してください。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>Dockerfileの作成</h3>
+                        <p class="example-desc">本番環境用のコンテナ設定</p>
+                        <div class="prompt-box">
+                            <div class="prompt-header">
+                                <span>📝 プロンプト例</span>
+                                <button class="copy-btn" onclick="copyToClipboard(this, 'このNode.jsアプリケーション用の本番環境向けDockerfileを作成してください：\n- マルチステージビルドの使用\n- イメージサイズの最適化\n- セキュリティベストプラクティス（非rootユーザー実行）\n- ヘルスチェックの設定\ndocker-compose.ymlも含めてください。')">コピー</button>
+                            </div>
+                            <div class="prompt-content">
+                                <p>このNode.jsアプリケーション用の本番環境向けDockerfileを作成してください：</p>
+                                <ul>
+                                    <li>マルチステージビルドの使用</li>
+                                    <li>イメージサイズの最適化</li>
+                                    <li>セキュリティベストプラクティス（非rootユーザー実行）</li>
+                                    <li>ヘルスチェックの設定</li>
+                                </ul>
+                                <p>docker-compose.ymlも含めてください。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tips-section">
+                <h2>💡 効果的なプロンプトのコツ</h2>
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <h3>1. 具体的に指示する</h3>
+                        <p>曖昧な指示ではなく、具体的な要件を明記しましょう。</p>
+                        <div class="example-comparison">
+                            <div class="bad-example">
+                                <span class="label">❌ 悪い例</span>
+                                <p>「コードを改善して」</p>
+                            </div>
+                            <div class="good-example">
+                                <span class="label">✅ 良い例</span>
+                                <p>「このコンポーネントのレンダリング速度を改善するため、React.memoとuseCallbackを使って不要な再レンダリングを防止してください」</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tip-card">
+                        <h3>2. コンテキストを提供する</h3>
+                        <p>プロジェクトの背景や制約条件を伝えることで、より適切な提案が得られます。</p>
+                        <div class="example-comparison">
+                            <div class="bad-example">
+                                <span class="label">❌ 悪い例</span>
+                                <p>「認証機能を追加して」</p>
+                            </div>
+                            <div class="good-example">
+                                <span class="label">✅ 良い例</span>
+                                <p>「このReactアプリケーションは既にExpressバックエンドと連携しています。JWT認証を実装し、既存のAPIエンドポイント（/api/auth/login）と統合してください」</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tip-card">
+                        <h3>3. 期待する出力形式を指定する</h3>
+                        <p>ドキュメント、テストケース、コードなど、欲しい形式を明示しましょう。</p>
+                        <div class="example-comparison">
+                            <div class="bad-example">
+                                <span class="label">❌ 悪い例</span>
+                                <p>「APIについて説明して」</p>
+                            </div>
+                            <div class="good-example">
+                                <span class="label">✅ 良い例</span>
+                                <p>「APIエンドポイントの一覧を、Markdown形式の表で作成してください。各エンドポイントについて、HTTPメソッド、URL、パラメータ、レスポンス例を含めてください」</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tip-card">
+                        <h3>4. 段階的に進める</h3>
+                        <p>大きなタスクは小さなステップに分割して依頼しましょう。</p>
+                        <div class="example-comparison">
+                            <div class="bad-example">
+                                <span class="label">❌ 悪い例</span>
+                                <p>「ECサイトを作って」</p>
+                            </div>
+                            <div class="good-example">
+                                <span class="label">✅ 良い例</span>
+                                <p>「まず商品一覧ページのコンポーネントを作成してください。次にカート機能を実装します」</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="workflow-section">
+                <h2>🔄 推奨ワークフロー</h2>
+                <div class="workflow-steps">
+                    <div class="workflow-step">
+                        <div class="step-num">1</div>
+                        <div class="step-content">
+                            <h3>プロジェクトディレクトリで起動</h3>
+                            <p>作業したいプロジェクトのディレクトリでClaude Codeを起動します</p>
+                        </div>
+                    </div>
+                    <div class="workflow-step">
+                        <div class="step-num">2</div>
+                        <div class="step-content">
+                            <h3>タスクを明確に伝える</h3>
+                            <p>何をしたいのか、具体的に指示を出します</p>
+                        </div>
+                    </div>
+                    <div class="workflow-step">
+                        <div class="step-num">3</div>
+                        <div class="step-content">
+                            <h3>提案を確認</h3>
+                            <p>Claudeが提案したコードや変更内容を確認します</p>
+                        </div>
+                    </div>
+                    <div class="workflow-step">
+                        <div class="step-num">4</div>
+                        <div class="step-content">
+                            <h3>反復的に改善</h3>
+                            <p>必要に応じて追加の指示を出し、改善を重ねます</p>
+                        </div>
+                    </div>
+                    <div class="workflow-step">
+                        <div class="step-num">5</div>
+                        <div class="step-content">
+                            <h3>テストと検証</h3>
+                            <p>実装が完了したら、テストを実行して動作を確認します</p>
+                        </div>
+                    </div>
+                    <div class="workflow-step">
+                        <div class="step-num">6</div>
+                        <div class="step-content">
+                            <h3>コミット</h3>
+                            <p><code>/commit</code>コマンドで変更をコミットします</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p><a href="index.html">← ホームに戻る</a></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

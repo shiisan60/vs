@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Windows セットアップガイド - Claude Code</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Claude Code Windowsセットアップガイド</h1>
+            <nav class="breadcrumb">
+                <a href="index.html">ホーム</a> &gt; <span>Windowsセットアップ</span>
+            </nav>
+        </header>
+
+        <main class="setup-guide">
+            <div class="step-container">
+                <div class="step">
+                    <div class="step-number">ステップ 1</div>
+                    <h2>前提条件の確認</h2>
+                    <p>Claude Codeを使用するには、以下が必要です：</p>
+                    <ul>
+                        <li>Windows 10 以降</li>
+                        <li>Node.js 18以降（推奨: 最新のLTS版）</li>
+                        <li>Claude API Key（Anthropic Consoleから取得）</li>
+                    </ul>
+
+                    <h3>Node.jsのインストール</h3>
+                    <p>Node.jsがインストールされているか確認します。PowerShellまたはコマンドプロンプトを開いて、以下のコマンドを実行：</p>
+                    <div class="terminal-block windows">
+                        <div class="terminal-header">
+                            <span class="terminal-title">PowerShell / コマンドプロンプト</span>
+                            <button class="copy-btn" onclick="copyToClipboard(this, 'node --version')">コピー</button>
+                        </div>
+                        <div class="terminal-content">
+                            <span class="prompt-win">></span> node --version
+                        </div>
+                    </div>
+                    <p class="note">💡 <strong>v18.0.0</strong> 以降が表示されればOKです。</p>
+
+                    <div class="warning-box">
+                        <h4>⚠️ Node.jsがインストールされていない場合</h4>
+                        <ol>
+                            <li><a href="https://nodejs.org/" target="_blank">nodejs.org</a>にアクセス</li>
+                            <li>「LTS（推奨版）」をダウンロード</li>
+                            <li>インストーラーを実行（デフォルト設定で進めてOK）</li>
+                            <li>インストール完了後、PowerShellまたはコマンドプロンプトを再起動</li>
+                            <li>再度 <code>node --version</code> で確認</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">ステップ 2</div>
+                    <h2>Claude Codeのインストール</h2>
+                    <p>npxを使用してClaude Codeをインストールします：</p>
+
+                    <div class="terminal-block windows">
+                        <div class="terminal-header">
+                            <span class="terminal-title">PowerShell / コマンドプロンプト</span>
+                            <button class="copy-btn" onclick="copyToClipboard(this, 'npx @anthropic-ai/claude-code')">コピー</button>
+                        </div>
+                        <div class="terminal-content">
+                            <span class="prompt-win">></span> npx @anthropic-ai/claude-code
+                        </div>
+                    </div>
+
+                    <p class="note">💡 初回実行時は、パッケージのインストールが自動で行われます。</p>
+
+                    <h3>グローバルインストール（オプション）</h3>
+                    <p>毎回npxを使わずに、直接<code>claude-code</code>コマンドを使いたい場合：</p>
+                    <div class="terminal-block windows">
+                        <div class="terminal-header">
+                            <span class="terminal-title">PowerShell / コマンドプロンプト</span>
+                            <button class="copy-btn" onclick="copyToClipboard(this, 'npm install -g @anthropic-ai/claude-code')">コピー</button>
+                        </div>
+                        <div class="terminal-content">
+                            <span class="prompt-win">></span> npm install -g @anthropic-ai/claude-code
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <h4>💡 PowerShellの実行ポリシーエラーが出る場合</h4>
+                        <p>以下のコマンドで実行ポリシーを変更してください：</p>
+                        <div class="terminal-block windows">
+                            <div class="terminal-header">
+                                <span class="terminal-title">PowerShell（管理者として実行）</span>
+                                <button class="copy-btn" onclick="copyToClipboard(this, 'Set-ExecutionPolicy RemoteSigned -Scope CurrentUser')">コピー</button>
+                            </div>
+                            <div class="terminal-content">
+                                <span class="prompt-win">></span> Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">ステップ 3</div>
+                    <h2>API Keyの取得と設定</h2>
+
+                    <h3>3-1. API Keyの取得</h3>
+                    <ol>
+                        <li><a href="https://console.anthropic.com/" target="_blank">Anthropic Console</a>にアクセス</li>
+                        <li>アカウントにログイン（未登録の場合は新規登録）</li>
+                        <li>左メニューから「API Keys」を選択</li>
+                        <li>「Create Key」ボタンをクリック</li>
+                        <li>生成されたAPI Keyをコピー（一度しか表示されないので注意）</li>
+                    </ol>
+
+                    <h3>3-2. API Keyの設定</h3>
+                    <p>環境変数にAPI Keyを設定します。以下のどちらかの方法を選択してください：</p>
+
+                    <h4>方法A: システム環境変数に設定（推奨）</h4>
+                    <ol>
+                        <li>Windowsキーを押して「環境変数」と検索</li>
+                        <li>「環境変数を編集」をクリック</li>
+                        <li>「ユーザー環境変数」セクションで「新規」をクリック</li>
+                        <li>変数名: <code>ANTHROPIC_API_KEY</code></li>
+                        <li>変数値: 取得したAPI Keyをペースト</li>
+                        <li>「OK」をクリックして保存</li>
+                        <li>開いているPowerShell/コマンドプロンプトを再起動</li>
+                    </ol>
+
+                    <h4>方法B: PowerShellで設定</h4>
+
+                    <div class="tabs">
+                        <div class="tab-buttons">
+                            <button class="tab-btn active" onclick="switchTab(event, 'powershell-temp')">一時的な設定</button>
+                            <button class="tab-btn" onclick="switchTab(event, 'powershell-persist')">永続的な設定</button>
+                        </div>
+
+                        <div id="powershell-temp" class="tab-content active">
+                            <p>セッション終了まで有効：</p>
+                            <div class="terminal-block windows">
+                                <div class="terminal-header">
+                                    <span class="terminal-title">PowerShell</span>
+                                    <button class="copy-btn" onclick="copyToClipboard(this, '$env:ANTHROPIC_API_KEY = &quot;your_api_key_here&quot;')">コピー</button>
+                                </div>
+                                <div class="terminal-content">
+                                    <span class="prompt-win">></span> $env:ANTHROPIC_API_KEY = "your_api_key_here"
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="powershell-persist" class="tab-content">
+                            <p>ユーザープロファイルに追加（永続的）：</p>
+                            <div class="terminal-block windows">
+                                <div class="terminal-header">
+                                    <span class="terminal-title">PowerShell</span>
+                                    <button class="copy-btn" onclick="copyToClipboard(this, '[Environment]::SetEnvironmentVariable(&quot;ANTHROPIC_API_KEY&quot;, &quot;your_api_key_here&quot;, &quot;User&quot;)')">コピー</button>
+                                </div>
+                                <div class="terminal-content">
+                                    <span class="prompt-win">></span> [Environment]::SetEnvironmentVariable("ANTHROPIC_API_KEY", "your_api_key_here", "User")
+                                </div>
+                            </div>
+                            <p class="note">💡 設定後、PowerShellを再起動してください。</p>
+                        </div>
+                    </div>
+
+                    <h4>方法C: コマンドプロンプトで設定</h4>
+                    <p>一時的な設定（セッション終了まで有効）：</p>
+                    <div class="terminal-block windows">
+                        <div class="terminal-header">
+                            <span class="terminal-title">コマンドプロンプト</span>
+                            <button class="copy-btn" onclick="copyToClipboard(this, 'set ANTHROPIC_API_KEY=your_api_key_here')">コピー</button>
+                        </div>
+                        <div class="terminal-content">
+                            <span class="prompt-win">></span> set ANTHROPIC_API_KEY=your_api_key_here
+                        </div>
+                    </div>
+
+                    <h3>3-3. API Keyの確認</h3>
+                    <p>正しく設定されたか確認します：</p>
+
+                    <p><strong>PowerShellの場合：</strong></p>
+                    <div class="terminal-block windows">
+                        <div class="terminal-header">
+                            <span class="terminal-title">PowerShell</span>
+                            <button class="copy-btn" onclick="copyToClipboard(this, '$env:ANTHROPIC_API_KEY')">コピー</button>
+                        </div>
+                        <div class="terminal-content">
+                            <span class="prompt-win">></span> $env:ANTHROPIC_API_KEY
+                        </div>
+                    </div>
+
+                    <p><strong>コマンドプロンプトの場合：</strong></p>
+                    <div class="terminal-block windows">
+                        <div class="terminal-header">
+                            <span class="terminal-title">コマンドプロンプト</span>
+                            <button class="copy-btn" onclick="copyToClipboard(this, 'echo %ANTHROPIC_API_KEY%')">コピー</button>
+                        </div>
+                        <div class="terminal-content">
+                            <span class="prompt-win">></span> echo %ANTHROPIC_API_KEY%
+                        </div>
+                    </div>
+                    <p class="note">💡 API Keyが表示されればOKです。</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">ステップ 4</div>
+                    <h2>Claude Codeの起動</h2>
+                    <p>プロジェクトのディレクトリに移動して、Claude Codeを起動します：</p>
+
+                    <div class="terminal-block windows">
+                        <div class="terminal-header">
+                            <span class="terminal-title">PowerShell / コマンドプロンプト</span>
+                            <button class="copy-btn" onclick="copyToClipboard(this, 'cd your-project-directory\nnpx @anthropic-ai/claude-code')">コピー</button>
+                        </div>
+                        <div class="terminal-content">
+                            <span class="prompt-win">></span> cd your-project-directory<br>
+                            <span class="prompt-win">></span> npx @anthropic-ai/claude-code
+                        </div>
+                    </div>
+
+                    <p class="note">💡 グローバルインストールした場合は <code>claude-code</code> コマンドのみで起動できます。</p>
+
+                    <div class="success-box">
+                        <h4>✅ 起動成功！</h4>
+                        <p>以下のような画面が表示されれば成功です：</p>
+                        <div class="terminal-block windows">
+                            <div class="terminal-content">
+                                Welcome to Claude Code!<br>
+                                Type your message or /help for available commands.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">ステップ 5</div>
+                    <h2>基本的な使い方</h2>
+
+                    <h3>対話的な使用</h3>
+                    <p>起動後、自然言語でClaudeに指示を出せます：</p>
+                    <div class="terminal-block windows">
+                        <div class="terminal-header">
+                            <span class="terminal-title">Claude Code</span>
+                        </div>
+                        <div class="terminal-content">
+                            <span class="user-prompt">&gt;</span> このプロジェクトの構造を説明してください
+                        </div>
+                    </div>
+
+                    <h3>主要なコマンド</h3>
+                    <div class="command-list">
+                        <div class="command-item">
+                            <code>/help</code>
+                            <span>利用可能なコマンドの一覧を表示</span>
+                        </div>
+                        <div class="command-item">
+                            <code>/clear</code>
+                            <span>会話履歴をクリア</span>
+                        </div>
+                        <div class="command-item">
+                            <code>/commit</code>
+                            <span>変更をコミット</span>
+                        </div>
+                        <div class="command-item">
+                            <code>/exit</code>
+                            <span>Claude Codeを終了</span>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <h4>💡 WSL（Windows Subsystem for Linux）での使用</h4>
+                        <p>WSLを使用している場合は、Linux環境として動作するため、macOSと同様のセットアップ手順になります。<a href="mac-setup.html">macOSセットアップガイド</a>を参照してください。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="next-steps">
+                <h2>次のステップ</h2>
+                <a href="examples.html" class="next-btn">
+                    <span>📚 作例とプロンプト集を見る</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </a>
+            </div>
+        </main>
+
+        <footer>
+            <p><a href="index.html">← ホームに戻る</a></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
